@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.marlyson.gateway</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/marlyson/agentic-workflows/content/agent_system/venv/bin/python</string>
+        <string>/Users/marlyson/agentic-workflows/content/agent_system/gateway.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/marlyson/agentic-workflows/content/agent_system</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/marlyson/agentic-workflows/content/agent_system/venv/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>PYTHONPATH</key>
+        <string>/Users/marlyson/agentic-workflows/content/agent_system</string>
+    </dict>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/marlyson/agentic-workflows/content/agent_system/logs/gateway.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/marlyson/agentic-workflows/content/agent_system/logs/gateway.error.log</string>
+
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+</dict>
+</plist>
