@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Inicia todos os agentes como sessões tmux no boot -->
+    <!-- Chama start_all.sh que cria sessões tmux nomeadas visíveis no amux -->
+
+    <key>Label</key>
+    <string>com.marlyson.agents-startup</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/marlyson/agentic-workflows/content/agent_system/start_all.sh</string>
+        <string>agents</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/marlyson/agentic-workflows/content/agent_system</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>/Users/marlyson</string>
+    </dict>
+
+    <!-- Roda uma vez no boot — tmux mantém os processos vivos -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- NÃO usa KeepAlive aqui: o script termina após iniciar as sessões tmux -->
+    <!-- O tmux mantém os agentes vivos. Watchdog reinicia se necessário. -->
+    <key>KeepAlive</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/marlyson/agentic-workflows/content/agent_system/logs/startup.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/marlyson/agentic-workflows/content/agent_system/logs/startup.error.log</string>
+</dict>
+</plist>

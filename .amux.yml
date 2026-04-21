@@ -1,0 +1,69 @@
+# .amux.yml — Documentação das sessões tmux do projeto agent_system
+#
+# NOTA: O amux v0.3.0 não lê este arquivo diretamente.
+# Os agentes são iniciados via start_all.sh (sessões tmux nomeadas),
+# e ficam visíveis automaticamente no dashboard amux.
+#
+# Para iniciar tudo:  ./start_all.sh
+# Para parar tudo:    ./start_all.sh stop
+# Para ver status:    ./start_all.sh status
+# Para logs:          amux peek <sessão>
+
+project: agent_system
+dir: /Users/marlyson/agentic-workflows/content/agent_system
+
+sessions:
+  gateway:
+    tmux_session: "gateway"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python gateway.py"
+    desc: "Gateway principal — Telegram handler"
+
+  linkedin:
+    tmux_session: "linkedin-agent"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python agents/linkedin_agent/server.py"
+    desc: "LinkedIn — porta 8001"
+    port: 8001
+
+  instagram:
+    tmux_session: "instagram-agent"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python agents/instagram_agent/server.py"
+    desc: "Instagram — porta 8002"
+    port: 8002
+
+  x_agent:
+    tmux_session: "x-agent"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python agents/x_agent/server.py"
+    desc: "X/Twitter — porta 8003 [scheduler desativado por padrão]"
+    port: 8003
+
+  crypto:
+    tmux_session: "crypto-agent"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python agents/crypto_agent/server.py"
+    desc: "Crypto/Binance — porta 8004 [scheduler desativado por padrão]"
+    port: 8004
+
+  visual:
+    tmux_session: "visual-agent"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python agents/visual_agent/server.py"
+    desc: "Visual/DALL-E — porta 8005"
+    port: 8005
+
+  research:
+    tmux_session: "research-engine"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python agents/research_engine/server.py"
+    desc: "Research Engine — porta 8006 [scheduler desativado por padrão]"
+    port: 8006
+
+  brand_image:
+    tmux_session: "brand-image-agent"
+    dir: /Users/marlyson/agentic-workflows/content/agent_system
+    cmd: "source venv/bin/activate && python agents/brand_image_agent/server.py"
+    desc: "Brand Image — porta 8007"
+    port: 8007
