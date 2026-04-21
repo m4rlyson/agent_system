@@ -1,0 +1,60 @@
+{
+  "agent_name": "brand_image_agent",
+  "version": "1.0.0",
+  "enabled": true,
+  "next_agent": "",
+  "retry_on_failure": true,
+  "max_retries": 3,
+  "timeout_seconds": 120,
+  "tools": ["dalle3", "gemini_imagen", "grok_aurora"],
+  "providers": {
+    "dalle3": {
+      "model": "dall-e-3",
+      "quality": "hd",
+      "env_key": "OPENAI_API_KEY"
+    },
+    "gemini": {
+      "model": "imagen-3.0-generate-001",
+      "env_key": "GEMINI_API_KEY"
+    },
+    "grok": {
+      "model": "grok-2-image-1212",
+      "base_url": "https://api.x.ai/v1",
+      "env_key": "XAI_API_KEY"
+    }
+  },
+  "routing": {
+    "editorial":          "dalle3",
+    "thought_leadership": "dalle3",
+    "institutional":      "dalle3",
+    "photorealistic":     "gemini",
+    "social_impact":      "gemini",
+    "vibrant":            "gemini",
+    "artistic":           "grok",
+    "abstract":           "grok",
+    "auto":               "dalle3"
+  },
+  "footer": {
+    "enabled": true,
+    "height_pct": 0.055,
+    "opacity": 0.9
+  },
+  "telegram_preview": {
+    "enabled": true,
+    "group_env_key": "TELEGRAM_IMAGES_GROUP_ID"
+  },
+  "supabase": {
+    "schema": "agents",
+    "table": "brand_images"
+  },
+  "outputs_dir": "outputs/",
+  "env_vars": [
+    "OPENAI_API_KEY",
+    "GEMINI_API_KEY",
+    "XAI_API_KEY",
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_IMAGES_GROUP_ID",
+    "ANTHROPIC_API_KEY"
+  ],
+  "notes": "Multi-provider brand image agent. GEMINI_API_KEY and XAI_API_KEY must be added to .env to enable Gemini and Grok. DALL-E 3 active by default."
+}
