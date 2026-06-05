@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "description": "90-day content roadmap for Real World Onchain. Produced by content_roadmap_planner. Each title is the unit of work fed into the per-video production loop (script + seo + repurpose).",
+  "channel": "Real World Onchain",
+  "horizon_days": 90,
+  "cadence": "1 long-form/week (Tuesday) + 2-3 Shorts/week",
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Foundation",
+      "days": "1-30",
+      "thesis": "Capture search and prove you can make the complex simple. Build the trust base the viral swings will later convert."
+    },
+    {
+      "phase": 2,
+      "name": "Proof",
+      "days": "31-60",
+      "thesis": "Flip from explainer to operator. Deploy the Builder's Desk moat — content no commentator can replicate. Convert credibility into commercial-intent rankings."
+    },
+    {
+      "phase": 3,
+      "name": "Reach + Dominance",
+      "days": "61-90",
+      "thesis": "Big swings backed by 8 videos of proof so reach sticks. Signature, unrepeatable formats fusing all four pillars + the AI x RWA edge."
+    }
+  ],
+  "videos": [
+    { "id": 1,  "week": 1,  "phase": 1, "status": "planned", "title": "What Are Real World Assets (RWA) in Crypto? Explained Simply", "label": "seo",  "keyword": "what are real world assets crypto", "hook": null, "pillar": "decoded" },
+    { "id": 2,  "week": 2,  "phase": 1, "status": "planned", "title": "Tokenized Treasuries Explained: 4-5% Yield, Fully Onchain", "label": "seo",  "keyword": "tokenized treasuries", "hook": null, "pillar": "decoded" },
+    { "id": 3,  "week": 3,  "phase": 1, "status": "planned", "title": "How Tokenization Actually Works - From Real Asset to Token", "label": "seo",  "keyword": "how tokenization works", "hook": null, "pillar": "built" },
+    { "id": 4,  "week": 4,  "phase": 1, "status": "planned", "title": "RWA vs Stablecoins: What's the Real Difference?", "label": "seo",  "keyword": "rwa vs stablecoins", "hook": null, "pillar": "decoded" },
+    { "id": 5,  "week": 5,  "phase": 2, "status": "planned", "title": "I Audited 5 RWA Platforms - 3 Have a Fatal Flaw", "label": "virality", "keyword": null, "hook": "Insider runs a real risk-audit and names the broken ones — curiosity + fear payoff.", "pillar": "the_desk" },
+    { "id": 6,  "week": 6,  "phase": 2, "status": "planned", "title": "How a $10M Building Becomes 10,000 Tokens (The Real Process)", "label": "virality", "keyword": null, "hook": "Behind-the-curtain of an actual deal nobody outside the industry has filmed.", "pillar": "built" },
+    { "id": 7,  "week": 7,  "phase": 2, "status": "planned", "title": "Best RWA Platforms in 2026, Ranked by Risk (Not Hype)", "label": "seo",  "keyword": "best rwa platforms 2026", "hook": null, "pillar": "the_desk" },
+    { "id": 8,  "week": 8,  "phase": 2, "status": "planned", "title": "Are Tokenized Assets Safe? A Builder's Honest Answer", "label": "seo",  "keyword": "are tokenized assets safe", "hook": null, "pillar": "decoded" },
+    { "id": 9,  "week": 9,  "phase": 3, "status": "planned", "title": "I Let an AI Agent Run a Tokenized Portfolio for 30 Days", "label": "virality", "keyword": null, "hook": "Man-vs-machine + live onchain yield experiment — the unique AI x RWA edge.", "pillar": "moves" },
+    { "id": 10, "week": 10, "phase": 3, "status": "planned", "title": "The 3-Wallet RWA Portfolio for People Who Hate Risk", "label": "seo",  "keyword": "rwa portfolio", "hook": null, "pillar": "moves" },
+    { "id": 11, "week": 11, "phase": 3, "status": "planned", "title": "Why BlackRock Is Quietly Tokenizing Everything", "label": "virality", "keyword": null, "hook": "'The institutions know something you don't' — FOMO + status anxiety.", "pillar": "decoded" },
+    { "id": 12, "week": 12, "phase": 3, "status": "planned", "title": "I Tokenized a Real Asset on Camera - Start to Finish", "label": "virality", "keyword": null, "hook": "Watch the entire thing happen live — the ultimate 'only he can make this' proof.", "pillar": "built" }
+  ],
+  "label_balance": { "seo": 7, "virality": 5, "rationale": "SEO-front-loaded: a new channel needs a searchable foundation to catch the traffic the viral swings later send." }
+}

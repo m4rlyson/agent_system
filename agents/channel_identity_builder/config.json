@@ -1,0 +1,18 @@
+{
+  "agent_name": "channel_identity_builder",
+  "version": "1.0.0",
+  "enabled": true,
+  "type": "markdown-spec",
+  "spec_file": "channel_identity_builder.md",
+  "tier": 1,
+  "trigger": "manual",
+  "next_agent": "content_roadmap_planner",
+  "reads": [],
+  "writes": ["channel_profile.json"],
+  "inputs": ["niche"],
+  "outputs": ["channel_profile"],
+  "depends_on": [],
+  "model": "claude-sonnet-4-6",
+  "approval_required": true,
+  "notes": "Root agent. The ONLY agent that asks for the niche — because it defines it. Output is the system's single source of truth."
+}

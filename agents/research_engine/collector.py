@@ -49,41 +49,30 @@ RSS_FEEDS = {
         "pillar":   "education",
         "weight":   7,
     },
-    "finextra": {
-        "url":      "https://www.finextra.com/rss/headlines.aspx",
-        "pillar":   "inclusion",
-        "weight":   8,
-    },
+    # finextra removido — bloqueado por Cloudflare (403 mesmo com UA de Safari).
+    # Sem solução grátis; precisaria proxy residencial / scraping API.
     # ── LatAm / Emerging Markets ──────────────────────────────────────────────
     "livecoins": {
         "url":      "https://livecoins.com.br/feed/",
         "pillar":   "inclusion",
         "weight":   8,
     },
-    "infomoney_cripto": {
-        "url":      "https://www.infomoney.com.br/feed/?post_type=post&category_name=criptomoedas",
-        "pillar":   "inclusion",
-        "weight":   7,
-    },
+    # infomoney_cripto removido — categoria retorna 404.
+    # O feed `infomoney` geral (abaixo) já cobre as notícias de cripto da casa.
     # ── Future / Tech / Education ─────────────────────────────────────────────
     "mit_tech_review": {
         "url":      "https://www.technologyreview.com/feed/",
         "pillar":   "future_vision",
         "weight":   8,
     },
-    "wef_finance": {
-        "url":      "https://www.weforum.org/agenda/finance/rss.xml",
-        "pillar":   "future_vision",
-        "weight":   9,
-    },
-    "bis_research": {
-        "url":      "https://www.bis.org/rss/all_speeches.rss",
-        "pillar":   "infrastructure",
-        "weight":   10,
-    },
+    # wef_finance removido — bloqueado por Cloudflare (403). Mesmo problema do wef_sustainability.
+    # bis_research removido — path RSS retorna 404 (BIS mudou a estrutura).
+    # Se reativar, validar antes em https://www.bis.org/rss/
     # ── Liderança, Carreira e Educação ────────────────────────────────────────
     "hbr": {
-        "url":      "https://feeds.hbr.org/harvardbusiness",
+        # Trocado de feeds.hbr.org/harvardbusiness para hbr.org/feed:
+        # o subdomínio antigo dava SSL EOF com LibreSSL 2.8.3 do macOS.
+        "url":      "https://hbr.org/feed",
         "pillar":   "leadership",
         "weight":   10,
     },
@@ -94,26 +83,20 @@ RSS_FEEDS = {
     },
     # ── ESG, Diversidade e Filantropia ────────────────────────────────────────
     "greenbiz": {
-        "url":      "https://www.greenbiz.com/feeds/news",
+        # GreenBiz rebrandou pra Trellis em 2024; URL antiga redireciona pra homepage HTML.
+        "url":      "https://trellis.net/feed/",
         "pillar":   "esg",
         "weight":   8,
     },
-    "wef_sustainability": {
-        "url":      "https://www.weforum.org/agenda/sustainability/rss.xml",
-        "pillar":   "esg",
-        "weight":   9,
-    },
+    # wef_sustainability removido — bloqueado por Cloudflare (403).
     # ── Finanças, Investimentos e Mercado ─────────────────────────────────────
     "exame": {
         "url":      "https://exame.com/feed/",
         "pillar":   "finance_markets",
         "weight":   9,
     },
-    "reuters_business": {
-        "url":      "https://feeds.reuters.com/reuters/businessNews",
-        "pillar":   "finance_markets",
-        "weight":   8,
-    },
+    # reuters_business removido — Reuters descontinuou os RSS públicos
+    # (DNS de feeds.reuters.com não resolve mais).
     "infomoney": {
         "url":      "https://www.infomoney.com.br/feed/",
         "pillar":   "finance_markets",
@@ -235,7 +218,35 @@ def collect_rss(max_age_hours: int = MAX_AGE_HOURS) -> list[dict]:
         pillar = meta.get("pillar", "infrastructure")
 
         try:
-            feed = feedparser.parse(url)
+            # Buscar com httpx — segue redirects 301/308 (que feedparser não trata)
+            # e usa TLS moderno (resolve EOF de SSL com hosts como hbr.org).
+            try:
+                resp = httpx.get(
+                    url,
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+                        "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8",
+                        "Accept-Language": "en-US,en;q=0.9,pt-BR;q=0.8",
+                    },
+                    follow_redirects=True,
+                    timeout=15,
+                )
+                http_status = resp.status_code
+                if http_status >= 400:
+                    logger.warning(f"[collector] {feed_name}: HTTP {http_status} (after redirects: {resp.url})")
+                    feed = feedparser.parse(b"")
+                else:
+                    feed = feedparser.parse(resp.content)
+                bozo     = getattr(feed, "bozo", 0)
+                bozo_exc = getattr(feed, "bozo_exception", "")
+                if bozo and not feed.entries:
+                    logger.warning(
+                        f"[collector] {feed_name}: parse fail / bozo={bozo} / err={str(bozo_exc)[:120]}"
+                    )
+            except httpx.HTTPError as he:
+                logger.warning(f"[collector] {feed_name}: httpx error — {str(he)[:140]}")
+                feed = feedparser.parse(b"")
+
             entries = feed.entries[:MAX_ITEMS_PER_FEED]
             count = 0
 

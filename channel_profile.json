@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Single source of truth for the Real World Onchain YouTube channel. Read by every youtube_* agent. Updated by channel_identity_builder and as the channel grows.",
+  "channel": {
+    "name": "Real World Onchain",
+    "host_persona": "Mr. Black",
+    "owner": "Márlyson Silva",
+    "niche": "Real World Assets (RWA) / Tokenization",
+    "language_primary": "en",
+    "language_secondary": "pt-BR",
+    "tagline": "Where real assets meet real yield — onchain, explained by someone who actually builds it.",
+    "founded": "2026-06-03"
+  },
+  "positioning": {
+    "unique_mechanism": "The Builder's Desk",
+    "mechanism_explanation": "RWA explained from inside the machine. Defensible because it requires (a) working in a real tokenization firm, (b) building AI agents, and (c) filming the actual process — a triple-stack no commentator can fake.",
+    "is_not": ["price-action trader", "crypto hype influencer", "outside commentator"]
+  },
+  "audience_persona": {
+    "name": "Diego — the Stranded Sophisticate",
+    "age_range": "32-48",
+    "profile": "Founder/exec/serious investor. Financially literate, onchain-curious, already in stocks/real estate, dabbles in crypto but distrusts the casino energy.",
+    "frustrations": [
+      "Every crypto channel is either a kid screaming about a memecoin or a suit who says nothing actionable — no credible middle.",
+      "Hears 'tokenization is the future' but nobody shows how to actually own a tokenized building, bond, or fund.",
+      "Can't tell which RWA platforms are real vs. exit scams; docs are written for engineers.",
+      "Watching institutions (BlackRock, etc.) move in and feels already late and locked out."
+    ],
+    "desire": "A trusted operator who translates the institutional onchain world into moves he can make this quarter."
+  },
+  "content_pillars": [
+    { "key": "decoded", "name": "Decoded", "job": "Explain the asset class in plain language." },
+    { "key": "the_desk", "name": "The Desk", "job": "Vet platforms & protocols — due diligence, risk audits." },
+    { "key": "built", "name": "Built", "job": "Behind-the-curtain: how tokenization is actually engineered." },
+    { "key": "moves", "name": "Moves", "job": "Actionable allocation strategy — what to do now." }
+  ],
+  "channel_names_considered": [
+    "Real World Onchain",
+    "The Tokenized",
+    "Asset Zero",
+    "Mr. Black: Onchain",
+    "The Bridge Desk"
+  ],
+  "cadence": {
+    "long_form_per_week": 1,
+    "preferred_day": "Tuesday",
+    "shorts_per_week": "2-3",
+    "batching": "Film in blocks of 3-4 per phase."
+  },
+  "metrics": {
+    "subscriber_count": 0,
+    "subscriber_milestones": [0, 1000, 10000, 100000],
+    "live_metrics_source": "manual (youtube_api planned in P3)"
+  },
+  "asset_paths": {
+    "raw_footage": "~/mrblack/content/assets/videos",
+    "produced_root": "~/mrblack/content/youtube"
+  }
+}

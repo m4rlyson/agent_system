@@ -16,6 +16,8 @@ VENV="$AGENT_DIR/venv/bin/activate"
 LOG_DIR="$AGENT_DIR/logs"
 mkdir -p "$LOG_DIR"
 
+LUMI_DIR="/Users/marlyson/agentic-workflows/content/lumi-agent"
+
 MODE="${1:-all}"
 
 # ── Nomes das sessões tmux ───────────────────────────────────────────────────
@@ -27,7 +29,9 @@ SESSION_CRYPTO="crypto-agent"
 SESSION_VISUAL="visual-agent"
 SESSION_RESEARCH="research-engine"
 SESSION_BRAND="brand-image-agent"
+SESSION_LUMI="lumi-agent"
 
+# Agente Python (usa venv do agent_system)
 start_agent() {
     local session="$1"
     local cmd="$2"
@@ -43,15 +47,33 @@ start_agent() {
     echo "  ✅ $session iniciado (porta ${port:-—})"
 }
 
+# Agente Node.js (usa npx tsx, diretório próprio)
+start_agent_node() {
+    local session="$1"
+    local dir="$2"
+    local cmd="$3"
+    local port="$4"
+
+    if tmux has-session -t "$session" 2>/dev/null; then
+        echo "  ⚠️  $session já está rodando — pulando"
+        return
+    fi
+
+    tmux new-session -d -s "$session" -c "$dir" \
+        "$cmd 2>&1 | tee -a $LOG_DIR/${session}.log"
+    echo "  ✅ $session iniciado (porta ${port:-—})"
+}
+
 start_agents() {
     echo "🚀 Iniciando agentes como sessões tmux..."
-    start_agent "$SESSION_LINKEDIN"  "python agents/linkedin_agent/server.py"  8001
-    start_agent "$SESSION_INSTAGRAM" "python agents/instagram_agent/server.py" 8002
-    start_agent "$SESSION_X"         "python agents/x_agent/server.py"         8003
-    start_agent "$SESSION_CRYPTO"    "python agents/crypto_agent/server.py"    8004
-    start_agent "$SESSION_VISUAL"    "python agents/visual_agent/server.py"    8005
-    start_agent "$SESSION_RESEARCH"  "python agents/research_engine/server.py" 8006
-    start_agent "$SESSION_BRAND"     "python agents/brand_image_agent/server.py" 8007
+    start_agent      "$SESSION_LINKEDIN"  "python agents/linkedin_agent/server.py"    8001
+    start_agent      "$SESSION_INSTAGRAM" "python agents/instagram_agent/server.py"   8002
+    start_agent      "$SESSION_X"         "python agents/x_agent/server.py"           8003
+    start_agent      "$SESSION_CRYPTO"    "python agents/crypto_agent/server.py"      8004
+    start_agent      "$SESSION_VISUAL"    "python agents/visual_agent/server.py"      8005
+    start_agent      "$SESSION_RESEARCH"  "python agents/research_engine/server.py"   8006
+    start_agent      "$SESSION_BRAND"     "python agents/brand_image_agent/server.py" 8007
+    start_agent_node "$SESSION_LUMI"      "$LUMI_DIR" "npx tsx src/bot.ts"            8008
 }
 
 start_gateway() {
@@ -64,7 +86,7 @@ stop_all() {
     echo "🛑 Parando todos os agentes..."
     for s in "$SESSION_GATEWAY" "$SESSION_LINKEDIN" "$SESSION_INSTAGRAM" \
               "$SESSION_X" "$SESSION_CRYPTO" "$SESSION_VISUAL" \
-              "$SESSION_RESEARCH" "$SESSION_BRAND"; do
+              "$SESSION_RESEARCH" "$SESSION_BRAND" "$SESSION_LUMI"; do
         if tmux has-session -t "$s" 2>/dev/null; then
             tmux kill-session -t "$s"
             echo "  🛑 $s parado"
@@ -75,13 +97,13 @@ stop_all() {
 health_check() {
     echo ""
     echo "🔍 Health checks:"
-    for port in 8001 8002 8003 8004 8005 8006 8007; do
-        status=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:$port/health" 2>/dev/null || echo "ERR")
+    for port in 8001 8002 8003 8004 8005 8006 8007 8008; do
+        code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:$port/health" 2>/dev/null || echo "ERR")
         sched=$(curl -s "http://localhost:$port/health" 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); s=d.get('scheduler',''); print(f' [scheduler: {s}]' if s else '')" 2>/dev/null || echo "")
-        if [ "$status" = "200" ]; then
+        if [ "$code" = "200" ]; then
             echo "  ✅ porta $port — OK$sched"
         else
-            echo "  ❌ porta $port — HTTP $status"
+            echo "  ❌ porta $port — HTTP $code"
         fi
     done
 }

@@ -1,0 +1,19 @@
+{
+  "agent_name": "content_repurposer",
+  "version": "1.0.0",
+  "enabled": true,
+  "type": "markdown-spec",
+  "spec_file": "content_repurposer.md",
+  "tier": 3,
+  "trigger": "event",
+  "next_agent": "",
+  "reads": ["~/mrblack/content/youtube/<video-slug>/script.md", "channel_profile.json"],
+  "writes": ["~/mrblack/content/youtube/<video-slug>/repurpose.md"],
+  "inputs": ["video_slug"],
+  "outputs": ["repurpose_pack"],
+  "depends_on": ["video_script_writer"],
+  "handoff_to": ["x_agent", "linkedin_agent", "brand_image_agent"],
+  "model": "claude-sonnet-4-6",
+  "approval_required": true,
+  "notes": "Last step of per-video loop. Hands off to existing platform agents — does not reinvent publishing."
+}

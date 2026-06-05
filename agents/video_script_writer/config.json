@@ -1,0 +1,19 @@
+{
+  "agent_name": "video_script_writer",
+  "version": "1.0.0",
+  "enabled": true,
+  "type": "markdown-spec",
+  "spec_file": "video_script_writer.md",
+  "tier": 3,
+  "trigger": "event",
+  "next_agent": "content_repurposer",
+  "parallel_with": ["seo_thumbnail_strategist"],
+  "reads": ["roadmap.json", "channel_profile.json"],
+  "writes": ["~/mrblack/content/youtube/<video-slug>/script.md"],
+  "inputs": ["video_id"],
+  "outputs": ["script"],
+  "depends_on": ["content_roadmap_planner"],
+  "model": "claude-sonnet-4-6",
+  "approval_required": true,
+  "notes": "Per-video. Reads title+persona from data — never re-asks. Hook open-loop <=10s, single CTA."
+}

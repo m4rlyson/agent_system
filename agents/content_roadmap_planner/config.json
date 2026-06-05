@@ -1,0 +1,18 @@
+{
+  "agent_name": "content_roadmap_planner",
+  "version": "1.0.0",
+  "enabled": true,
+  "type": "markdown-spec",
+  "spec_file": "content_roadmap_planner.md",
+  "tier": 2,
+  "trigger": "manual",
+  "next_agent": "video_script_writer",
+  "reads": ["channel_profile.json", "outputs/youtube/idea_bank_<date>.json"],
+  "writes": ["roadmap.json"],
+  "inputs": ["horizon_days"],
+  "outputs": ["roadmap"],
+  "depends_on": ["channel_identity_builder"],
+  "model": "claude-sonnet-4-6",
+  "approval_required": true,
+  "notes": "Turns the foundation into 12 concrete titles. Reads pillars/persona from channel_profile.json."
+}

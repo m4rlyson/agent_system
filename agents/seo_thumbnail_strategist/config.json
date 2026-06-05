@@ -1,0 +1,20 @@
+{
+  "agent_name": "seo_thumbnail_strategist",
+  "version": "1.0.0",
+  "enabled": true,
+  "type": "markdown-spec",
+  "spec_file": "seo_thumbnail_strategist.md",
+  "tier": 3,
+  "trigger": "event",
+  "next_agent": "content_repurposer",
+  "parallel_with": ["video_script_writer"],
+  "reads": ["roadmap.json", "channel_profile.json"],
+  "writes": ["~/mrblack/content/youtube/<video-slug>/seo.md"],
+  "inputs": ["video_id"],
+  "outputs": ["seo_package"],
+  "depends_on": ["content_roadmap_planner"],
+  "handoff_to": ["brand_image_agent", "visual_agent"],
+  "model": "claude-sonnet-4-6",
+  "approval_required": true,
+  "notes": "Per-video, parallel with script writer. Hard rule: title < 60 chars, keyword-first. Hands thumbnails to brand_image_agent."
+}

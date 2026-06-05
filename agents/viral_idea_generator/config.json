@@ -1,0 +1,18 @@
+{
+  "agent_name": "viral_idea_generator",
+  "version": "1.0.0",
+  "enabled": true,
+  "type": "markdown-spec",
+  "spec_file": "viral_idea_generator.md",
+  "tier": 0,
+  "trigger": "manual",
+  "next_agent": "content_roadmap_planner",
+  "reads": ["channel_profile.json", "roadmap.json"],
+  "writes": ["outputs/youtube/idea_bank_<date>.json"],
+  "inputs": ["count", "angle"],
+  "outputs": ["ideas"],
+  "depends_on": [],
+  "model": "claude-sonnet-4-6",
+  "approval_required": true,
+  "notes": "Ideation feeder. Reads niche/persona/pillars from channel_profile.json — never re-asks the niche."
+}

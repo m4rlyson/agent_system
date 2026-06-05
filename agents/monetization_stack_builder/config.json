@@ -1,0 +1,20 @@
+{
+  "agent_name": "monetization_stack_builder",
+  "version": "1.0.0",
+  "enabled": true,
+  "type": "markdown-spec",
+  "spec_file": "monetization_stack_builder.md",
+  "tier": 4,
+  "trigger": "schedule",
+  "next_agent": "",
+  "reads": ["channel_profile.json"],
+  "writes": ["~/mrblack/content/youtube/monetization.md"],
+  "inputs": ["subscriber_count"],
+  "outputs": ["monetization_stack"],
+  "depends_on": ["channel_identity_builder"],
+  "handoff_to": ["linkedin_agent", "x_agent"],
+  "model": "claude-sonnet-4-6",
+  "approval_required": true,
+  "milestone_gated": [0, 1000, 10000, 100000],
+  "notes": "Business layer. Reads subscriber_count from channel_profile.json (manual now, youtube_api in P3). Affiliates must be niche-matched."
+}
